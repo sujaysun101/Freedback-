@@ -9,6 +9,12 @@ from typing import List, Dict
 
 from app.core.config import settings
 
+try:
+    from services.shadow_translate import schedule_shadow
+except Exception:  # shadow mode is optional; the current path must not depend on it
+    def schedule_shadow(*args, **kwargs):  # type: ignore[no-redef]
+        return None
+
 logger = logging.getLogger(__name__)
 
 # Configure OpenAI
@@ -67,6 +73,23 @@ Output:
 }"""
     
     async def translate_feedback(self, feedback_text: str) -> List[Dict]:
+        """
+        Serve the current (OpenAI) translation path.
+
+        Shadow mode: when FREEDBACK_SHADOW_ENABLED is set, the same
+        feedback is also sent to the Freedback model service in the
+        background and logged for comparison (see
+        services/shadow_translate.py).  The model output is never served
+        here, and a shadow failure can never change this path's answer.
+        """
+        tasks = await self._translate_feedback_current(feedback_text)
+        try:
+            schedule_shadow(feedback_text, source="api/v1/feedback/translate")
+        except Exception:
+            pass
+        return tasks
+
+    async def _translate_feedback_current(self, feedback_text: str) -> List[Dict]:
         """
         Translate vague feedback into actionable tasks using OpenAI
         

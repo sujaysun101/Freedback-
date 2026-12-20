@@ -8,6 +8,8 @@ import os
 import json
 from dotenv import load_dotenv
 
+from services.shadow_translate import schedule_shadow
+
 load_dotenv()
 
 client = OpenAI(api_key=os.getenv("OPENAI_API_KEY"))
@@ -53,6 +55,25 @@ Now translate the following client feedback into actionable design tasks:"""
 
 
 async def translate_feedback(feedback_text: str) -> list[str]:
+    """
+    Serve the current (OpenAI) translation path.
+
+    Shadow mode: when FREEDBACK_SHADOW_ENABLED is set, the same feedback
+    is also sent to the Freedback model service in the background and the
+    comparison is logged (see services/shadow_translate.py).  The model
+    service's output is never served here, and a shadow failure can never
+    change or break this path's answer.
+    """
+    tasks = await _translate_feedback_current(feedback_text)
+    try:
+        schedule_shadow(feedback_text, source="api/translate")
+    except Exception:
+        # Shadow mode is observational only; it must never break a request.
+        pass
+    return tasks
+
+
+async def _translate_feedback_current(feedback_text: str) -> list[str]:
     """
     Translate vague client feedback into actionable design tasks.
     
