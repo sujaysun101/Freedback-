@@ -191,10 +191,10 @@ async def translate_feedback_endpoint(
     # Translate feedback using AI
     try:
         tasks = await translate_feedback(request.feedback_text)
-    except Exception as e:
+    except Exception:
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Translation failed: {str(e)}"
+            detail="Translation failed. Please retry shortly."
         )
     
     # Save generated tasks
@@ -269,23 +269,38 @@ async def create_checkout_session_endpoint(
 
 @app.post("/api/stripe/webhook")
 async def stripe_webhook(request: Request):
-    """Handle Stripe webhook events"""
+    """Handle Stripe webhook events with mandatory signature verification."""
+    import stripe
     from services.stripe_service import handle_webhook
-    import json
-    
-    # Get raw request body
+
+    webhook_secret = os.getenv("STRIPE_WEBHOOK_SECRET", "").strip()
+    if not webhook_secret:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Stripe webhook verification is not configured",
+        )
+
+    sig_header = request.headers.get("stripe-signature", "").strip()
+    if not sig_header:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Missing Stripe signature header",
+        )
+
     body = await request.body()
-    
-    # Parse JSON
     try:
-        event_data = json.loads(body)
-    except json.JSONDecodeError:
-        return {"status": "error", "message": "Invalid JSON"}
-    
-    # In production, you should verify the webhook signature here
-    # sig_header = request.headers.get("stripe-signature")
-    # event = stripe.Webhook.construct_event(body, sig_header, STRIPE_WEBHOOK_SECRET)
-    
+        event_data = stripe.Webhook.construct_event(body, sig_header, webhook_secret)
+    except ValueError:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid webhook payload",
+        )
+    except stripe.error.SignatureVerificationError:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid Stripe signature",
+        )
+
     return await handle_webhook(event_data)
 
 
