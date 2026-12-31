@@ -27,7 +27,7 @@ class ProjectResponse(BaseModel):
     description: str | None
     created_at: str
     updated_at: str
-    
+
     class Config:
         from_attributes = True
 
@@ -83,13 +83,13 @@ async def get_project(
         )
     )
     project = result.scalar_one_or_none()
-    
+
     if not project:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Project not found"
         )
-    
+
     return project
 
 
@@ -109,12 +109,12 @@ async def delete_project(
         )
     )
     project = result.scalar_one_or_none()
-    
+
     if not project:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Project not found"
         )
-    
+
     await db.delete(project)
     await db.commit()

@@ -1,11 +1,9 @@
 """
 User management endpoints
 """
-from fastapi import APIRouter, Depends, HTTPException
-from sqlalchemy.ext.asyncio import AsyncSession
+from fastapi import APIRouter, Depends
 from pydantic import BaseModel
 
-from app.database.session import get_db
 from app.services.auth_service import get_current_user
 from app.models.user import User
 
@@ -18,7 +16,7 @@ class UserProfileResponse(BaseModel):
     subscription_status: str
     subscription_plan: str | None
     created_at: str
-    
+
     class Config:
         from_attributes = True
 

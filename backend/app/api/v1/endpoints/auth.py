@@ -2,12 +2,12 @@
 Authentication endpoints
 Integrates with Clerk for authentication
 """
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends
 from sqlalchemy.ext.asyncio import AsyncSession
 from pydantic import BaseModel, EmailStr
 
 from app.database.session import get_db
-from app.services.auth_service import verify_clerk_token, get_current_user
+from app.services.auth_service import get_current_user
 from app.models.user import User
 
 router = APIRouter()
@@ -18,7 +18,7 @@ class UserResponse(BaseModel):
     email: str
     subscription_status: str
     subscription_plan: str | None
-    
+
     class Config:
         from_attributes = True
 

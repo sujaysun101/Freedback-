@@ -19,8 +19,10 @@ class TranslatorService:
     """
     Service for translating vague feedback into actionable tasks
     """
-    
-    SYSTEM_PROMPT = """You are an expert Art Director and Senior Designer with 15+ years of experience. Your job is to translate vague, unclear client feedback into specific, actionable design tasks for junior designers.
+
+    SYSTEM_PROMPT = """You are an expert Art Director and Senior Designer with 15+ years of
+experience. Your job is to translate vague, unclear client feedback into specific, actionable
+design tasks for junior designers.
 
 When you receive feedback, you should:
 1. Identify the core intent behind the vague language
@@ -49,12 +51,12 @@ Output:
 {
   "tasks": [
     {
-      "task": "Increase contrast ratio on the main headline from 4.5:1 to at least 7:1 for better readability",
+      "task": "Increase headline contrast ratio from 4.5:1 to 7:1 for readability",
       "estimated_time_minutes": 10,
       "difficulty_level": "easy"
     },
     {
-      "task": "Replace the current muted blue (#94A3B8) with a more vibrant color like electric blue (#3B82F6)",
+      "task": "Replace muted blue (#94A3B8) with vibrant electric blue (#3B82F6)",
       "estimated_time_minutes": 15,
       "difficulty_level": "easy"
     },
@@ -65,29 +67,29 @@ Output:
     }
   ]
 }"""
-    
+
     async def translate_feedback(self, feedback_text: str) -> List[Dict]:
         """
         Translate vague feedback into actionable tasks using OpenAI
-        
+
         Args:
             feedback_text: The vague client feedback
-            
+
         Returns:
             List of task dictionaries with task description, time, and difficulty
         """
         try:
             # Call OpenAI API
             response = await self._call_openai(feedback_text)
-            
+
             # Parse JSON response
             tasks_data = json.loads(response)
-            
+
             if "tasks" not in tasks_data:
                 raise ValueError("Invalid response format from AI")
-            
+
             return tasks_data["tasks"]
-            
+
         except json.JSONDecodeError as e:
             logger.error(f"Failed to parse AI response: {e}")
             logger.error(f"Response was: {response}")
@@ -96,7 +98,7 @@ Output:
         except Exception as e:
             logger.error(f"Error translating feedback: {e}")
             return self._fallback_tasks(feedback_text)
-    
+
     async def _call_openai(self, feedback_text: str) -> str:
         """
         Call OpenAI API with retry logic
@@ -113,9 +115,9 @@ Output:
                 max_tokens=1000,
                 response_format={"type": "json_object"}
             )
-            
+
             return response.choices[0].message.content
-            
+
         except openai.error.RateLimitError:
             # Try fallback model if rate limited
             logger.warning("Rate limited on primary model, trying fallback")
@@ -129,9 +131,9 @@ Output:
                 max_tokens=1000,
                 response_format={"type": "json_object"}
             )
-            
+
             return response.choices[0].message.content
-    
+
     def _fallback_tasks(self, feedback_text: str) -> List[Dict]:
         """
         Generate fallback tasks if AI fails
@@ -143,7 +145,10 @@ Output:
                 "difficulty_level": "medium"
             },
             {
-                "task": "Create 3 design variations exploring different interpretations of the feedback",
+                "task": (
+                    "Create 3 design variations exploring different interpretations "
+                    "of the feedback"
+                ),
                 "estimated_time_minutes": 60,
                 "difficulty_level": "medium"
             },

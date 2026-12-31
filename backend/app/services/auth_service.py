@@ -23,9 +23,9 @@ async def verify_clerk_token(authorization: str = Header(None)) -> dict:
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Missing or invalid authorization header"
         )
-    
+
     token = authorization.replace("Bearer ", "")
-    
+
     # Verify token with Clerk
     async with httpx.AsyncClient() as client:
         try:
@@ -36,13 +36,13 @@ async def verify_clerk_token(authorization: str = Header(None)) -> dict:
                 },
                 params={"token": token}
             )
-            
+
             if response.status_code != 200:
                 raise HTTPException(
                     status_code=status.HTTP_401_UNAUTHORIZED,
                     detail="Invalid token"
                 )
-            
+
             return response.json()
         except httpx.HTTPError as e:
             logger.error(f"Error verifying Clerk token: {e}")
@@ -62,19 +62,19 @@ async def get_current_user(
     """
     clerk_user_id = token_data.get("sub")
     email = token_data.get("email")
-    
+
     if not clerk_user_id or not email:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,
             detail="Invalid token data"
         )
-    
+
     # Try to find existing user
     result = await db.execute(
         select(User).where(User.clerk_user_id == clerk_user_id)
     )
     user = result.scalar_one_or_none()
-    
+
     # Create user if doesn't exist
     if not user:
         user = User(
@@ -85,5 +85,5 @@ async def get_current_user(
         await db.commit()
         await db.refresh(user)
         logger.info(f"Created new user: {email}")
-    
+
     return user
