@@ -27,7 +27,7 @@ async def stripe_webhook(
     """
     payload = await request.body()
     sig_header = request.headers.get("stripe-signature")
-    
+
     try:
         event = stripe.Webhook.construct_event(
             payload, sig_header, settings.STRIPE_WEBHOOK_SECRET
@@ -38,10 +38,10 @@ async def stripe_webhook(
     except stripe.error.SignatureVerificationError as e:
         logger.error(f"Invalid signature: {e}")
         raise HTTPException(status_code=400, detail="Invalid signature")
-    
+
     # Handle different event types
     event_type = event["type"]
-    
+
     if event_type == "checkout.session.completed":
         await handle_checkout_completed(event["data"]["object"], db)
     elif event_type == "customer.subscription.updated":
@@ -50,21 +50,20 @@ async def stripe_webhook(
         await handle_subscription_deleted(event["data"]["object"], db)
     elif event_type == "invoice.payment_failed":
         await handle_payment_failed(event["data"]["object"], db)
-    
+
     return {"status": "success"}
 
 
 async def handle_checkout_completed(session, db: AsyncSession):
     """Handle successful checkout"""
     customer_id = session.get("customer")
-    subscription_id = session.get("subscription")
-    
+
     # Find user by Stripe customer ID
     result = await db.execute(
         select(User).where(User.stripe_customer_id == customer_id)
     )
     user = result.scalar_one_or_none()
-    
+
     if user:
         user.subscription_status = SubscriptionStatus.ACTIVE
         await db.commit()
@@ -75,12 +74,12 @@ async def handle_subscription_updated(subscription, db: AsyncSession):
     """Handle subscription updates"""
     customer_id = subscription.get("customer")
     status = subscription.get("status")
-    
+
     result = await db.execute(
         select(User).where(User.stripe_customer_id == customer_id)
     )
     user = result.scalar_one_or_none()
-    
+
     if user:
         # Map Stripe status to our status
         if status == "active":
@@ -89,7 +88,7 @@ async def handle_subscription_updated(subscription, db: AsyncSession):
             user.subscription_status = SubscriptionStatus.PAST_DUE
         elif status == "canceled":
             user.subscription_status = SubscriptionStatus.CANCELLED
-        
+
         await db.commit()
         logger.info(f"Updated subscription status for user {user.email}: {status}")
 
@@ -97,12 +96,12 @@ async def handle_subscription_updated(subscription, db: AsyncSession):
 async def handle_subscription_deleted(subscription, db: AsyncSession):
     """Handle subscription cancellation"""
     customer_id = subscription.get("customer")
-    
+
     result = await db.execute(
         select(User).where(User.stripe_customer_id == customer_id)
     )
     user = result.scalar_one_or_none()
-    
+
     if user:
         user.subscription_status = SubscriptionStatus.CANCELLED
         await db.commit()
@@ -112,12 +111,12 @@ async def handle_subscription_deleted(subscription, db: AsyncSession):
 async def handle_payment_failed(invoice, db: AsyncSession):
     """Handle failed payments"""
     customer_id = invoice.get("customer")
-    
+
     result = await db.execute(
         select(User).where(User.stripe_customer_id == customer_id)
     )
     user = result.scalar_one_or_none()
-    
+
     if user:
         user.subscription_status = SubscriptionStatus.PAST_DUE
         await db.commit()

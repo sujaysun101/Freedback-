@@ -30,7 +30,7 @@ class GeneratedTaskResponse(BaseModel):
     estimated_time_minutes: int | None
     difficulty_level: str | None
     created_at: str
-    
+
     class Config:
         from_attributes = True
 
@@ -59,20 +59,20 @@ async def translate_feedback(
         )
     )
     project = result.scalar_one_or_none()
-    
+
     if not project:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Project not found"
         )
-    
+
     # Check subscription status
     if current_user.subscription_status != "active":
         raise HTTPException(
             status_code=status.HTTP_403_FORBIDDEN,
             detail="Active subscription required"
         )
-    
+
     # Create feedback input record
     feedback_input = FeedbackInput(
         project_id=project.id,
@@ -82,7 +82,7 @@ async def translate_feedback(
     db.add(feedback_input)
     await db.commit()
     await db.refresh(feedback_input)
-    
+
     # Call AI translator service
     translator = TranslatorService()
     try:
@@ -92,7 +92,7 @@ async def translate_feedback(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
             detail=f"Translation failed: {str(e)}"
         )
-    
+
     # Save generated tasks
     generated_tasks = []
     for task_data in tasks_data:
@@ -104,13 +104,13 @@ async def translate_feedback(
         )
         db.add(task)
         generated_tasks.append(task)
-    
+
     await db.commit()
-    
+
     # Refresh all tasks to get their IDs
     for task in generated_tasks:
         await db.refresh(task)
-    
+
     return FeedbackTranslateResponse(
         feedback_id=str(feedback_input.id),
         original_text=feedback_input.original_text,
@@ -142,19 +142,19 @@ async def get_project_feedback_history(
         )
     )
     project = result.scalar_one_or_none()
-    
+
     if not project:
         raise HTTPException(
             status_code=status.HTTP_404_NOT_FOUND,
             detail="Project not found"
         )
-    
+
     # Get all feedback inputs with their tasks
     result = await db.execute(
         select(FeedbackInput).where(FeedbackInput.project_id == project_id)
     )
     feedback_inputs = result.scalars().all()
-    
+
     return {
         "project_id": str(project_id),
         "feedback_history": [
