@@ -1,0 +1,112 @@
+{
+  "format": "JSONL, one example per line",
+  "counts": {
+    "train": 60,
+    "heldout": 12,
+    "total": 72
+  },
+  "provenance": "Hand-authored curated scenarios; no external APIs or private data.",
+  "row": {
+    "id": "string",
+    "split": "train|heldout",
+    "input": {
+      "feedback": "string",
+      "project_context": "string",
+      "source": "string"
+    },
+    "output": {
+      "summary": "string",
+      "intent": "string",
+      "confidence": "number 0..1",
+      "tasks": [
+        {
+          "title": "string",
+          "description": "string",
+          "type": "string",
+          "priority": "low|medium|high|urgent",
+          "acceptance_criteria": [
+            "string"
+          ],
+          "clarifying_questions": [
+            "string"
+          ]
+        }
+      ],
+      "missing_information": [
+        "string"
+      ],
+      "suggested_client_reply": "string"
+    }
+  },
+  "vocabulary": {
+    "intent": [
+      "accessibility",
+      "bug_report",
+      "content_update",
+      "design_change",
+      "feature_request",
+      "integration",
+      "performance",
+      "ux_improvement"
+    ],
+    "task_type": [
+      "accessibility",
+      "backend",
+      "bug_fix",
+      "content",
+      "frontend",
+      "performance",
+      "ui_change"
+    ],
+    "priority": [
+      "low",
+      "medium",
+      "high",
+      "urgent"
+    ]
+  },
+  "constraints": {
+    "tasks_per_example": "1-2",
+    "acceptance_criteria_per_task": "2-3",
+    "clarifying_questions_per_task": "0-2",
+    "missing_information": "0-2",
+    "unique": "ids and feedback",
+    "split_separation": "no shared feedback"
+  },
+  "synthetic_v2": {
+    "file": "data/synthetic_v2.jsonl",
+    "generator": "scripts/generate_synthetic.py",
+    "label": "Synthetic template data, not real client feedback. Every row input.source starts with synthetic_.",
+    "counts": {
+      "train": 3600,
+      "heldout": 400,
+      "total": 4000
+    },
+    "provenance": "Programmatic combinatorial templates: 42 product domains, 54 issue archetypes across the 8 intents. Deduped against all 72 seed rows; held-out seed scenario vocabulary is blocklisted. Synthetic held-out rows are never trained on and are only for a separately labeled synthetic-on-synthetic eval.",
+    "row": "Same id/split/input/output shape and output contract as the seed rows above.",
+    "constraints": {
+      "tasks_per_example": "1-3",
+      "acceptance_criteria_per_task": "2-3",
+      "clarifying_questions_per_task": "0-2",
+      "missing_information": "0-2",
+      "unique": "ids and feedback, also disjoint from seed feedback"
+    }
+  },
+  "corpus_v3": {
+    "files": "data/corpus_v3.jsonl (train/heldout) and data/corpus_v3_dev.jsonl (dev)",
+    "generator": "scripts/generate_corpus_v3.py",
+    "label": "Synthetic seed-style data, not real client feedback. Every row input.source starts with synthetic_v3_.",
+    "counts": {
+      "train": 10170,
+      "dev": 1216,
+      "heldout": 1414,
+      "total": 12800
+    },
+    "provenance": "Programmatic scenario generator built for tranche 3 to break tranche 2 template saturation: 69 scenario families across 24 domains, 3,842 distinct scenarios, plus dedicated ambiguous (vague) and conflicting-request rows. Scenario keys are encoded in row ids (v3-<split>-<scenario_key>-r<variant>) and never cross splits. Feedback is disjoint from all 72 seed rows, and held-out seed scenario vocabulary is blocklisted. Full counts in artifacts/tranche3/dataset_stats.json.",
+    "row": "Same id/split/input/output shape and output contract as the seed rows above. Dev rows live in their own file with split dev, which load_dataset accepts since tranche 3.",
+    "constraints": {
+      "unique": "ids and feedback, also disjoint from seed feedback",
+      "split_separation": "no shared scenario keys and no shared feedback between splits"
+    }
+  }
+}

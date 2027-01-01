@@ -1,0 +1,14 @@
+# Freedback LLM tranche 5 GPU bundle requirements.
+#
+# torch: on Google Colab a CUDA build is already installed and pip
+# leaves it alone when it satisfies the floor below. On a bare Linux
+# box, pip installs the default wheel, which carries CUDA support.
+# The bundle code itself only needs a torch with the standard
+# torch.amp API (2.1+). The version the project itself runs locally
+# is recorded in BUILD_REPORT.md (torch 2.16.0+cpu in .venv-torch).
+torch>=2.1
+numpy>=1.26
+# langsmith is imported lazily and only when the eval's optional
+# LangSmith experiment step is enabled (LANGSMITH_TRACING on and
+# LANGSMITH_API_KEY present). The run works without it.
+langsmith>=0.1
