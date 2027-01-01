@@ -1,0 +1,18 @@
+# Python caches
+__pycache__/
+*.pyc
+
+# Virtual environments
+.venv-torch/
+.venv/
+venv/
+
+# Model artifacts and checkpoints (kept locally, never committed)
+artifacts/
+*.pt
+*.pth
+*.ckpt
+*.bin
+
+# Local environment files (only .env.example is committed)
+.env

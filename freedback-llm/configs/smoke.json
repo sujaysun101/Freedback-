@@ -1,0 +1,6 @@
+{
+  "name": "smoke",
+  "purpose": "CPU smoke training in this VM on the curated seed set. Proves the full path end to end. Not a useful production model.",
+  "model": {"vocab_size": 1024, "context_length": 512, "d_model": 128, "n_layer": 4, "n_head": 4, "d_ff": 384, "rope_theta": 10000.0, "norm_eps": 1e-05, "tie_embeddings": true},
+  "training": {"steps": 80, "batch_size": 4, "grad_accum_steps": 1, "learning_rate": 0.003, "min_lr_ratio": 0.1, "warmup_steps": 5, "weight_decay": 0.01, "beta1": 0.9, "beta2": 0.95, "grad_clip": 1.0, "seed": 20261216, "log_every": 5, "checkpoint_every": 20}
+}

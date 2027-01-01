@@ -1,0 +1,30 @@
+{
+  "model": {
+    "context_length": 512,
+    "d_ff": 384,
+    "d_model": 128,
+    "n_head": 4,
+    "n_layer": 4,
+    "norm_eps": 1e-05,
+    "rope_theta": 10000.0,
+    "tie_embeddings": true,
+    "vocab_size": 1024
+  },
+  "name": "tranche4_smoke_torch",
+  "purpose": "Smoke-size model (same architecture as tranches 2-3) trained on the PyTorch backend with corpus v3.1, seed upweighting, thin-intent pool upweighting, and early stopping on the seed held-out loss. Exists for a clean backend comparison and for the constrained decoding eval. Not a production model.",
+  "training": {
+    "batch_size": 4,
+    "beta1": 0.9,
+    "beta2": 0.95,
+    "checkpoint_every": 50,
+    "grad_accum_steps": 1,
+    "grad_clip": 1.0,
+    "learning_rate": 0.003,
+    "log_every": 5,
+    "min_lr_ratio": 0.1,
+    "seed": 20261218,
+    "steps": 800,
+    "warmup_steps": 20,
+    "weight_decay": 0.01
+  }
+}
