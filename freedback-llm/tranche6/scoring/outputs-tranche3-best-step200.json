@@ -1,0 +1,99 @@
+{
+  "label": "tranche3-best-step200",
+  "checkpoint": "artifacts/tranche3/best",
+  "checkpoint_step": 200,
+  "backend": "numpy-autograd-cpu",
+  "production_ready": false,
+  "settings": {
+    "decoding": "greedy (attempt 0), unconstrained",
+    "max_new_tokens": 192,
+    "prompt_set": "scoring-prompts.json (original 12 held-out seed examples)"
+  },
+  "generated_at": "2026-12-21T23:01:18.364238+00:00",
+  "outputs": [
+    {
+      "id": "heldout-001",
+      "raw_output": "{\"summary\":\"Preadge counts hist bles n unreadge fields blegrending in messages on the account page; Preadge fields blete the readge fields bleged s.\",\"intent\":\"bug_report\",\"confidence\":0.8,\"tasks\":[{\"title\":\"Speed with the active profile that saved with the active profile the readge fields in messages from the credit up the active profile the read, and ad, and addit updit updit updit updit updit updit updit updit updit up.\"}",
+      "generation_seconds": 14.5,
+      "json_parseable": true,
+      "schema_valid": false
+    },
+    {
+      "id": "heldout-002",
+      "raw_output": "{\"summary\":\"Preadge fields in messages are loo sync it ne is labellete the readge switching le; Preadge fields in messages are loo sample data-s.\",\"intent\":\"bug_report\",\"confidence\":0.8,\"tasks\":[{\"title\":\"Speed it up the saved it up\",\"description\":\"Require a field code dit up the active profile the readge page and saved it up the active profile changes from the credit updit up.\"}",
+      "generation_seconds": 11.6,
+      "json_parseable": true,
+      "schema_valid": false
+    },
+    {
+      "id": "heldout-003",
+      "raw_output": "{\"summary\":\"Prelelelelelelelelelelelelele.\",\"intent\":\"bug_report\",\"confidence\":0.8,\"tasks\":[{\"title\":\"Speed it ups nightchle\",\"description\":\"Pritching lete the active profiles winst iles windit ups windritching le, and restching le, and restching le.\",\"type\":\"frontend\",\"priority\":\"medium\",\"acceptance_criteria\":[\"Supdit ne readd\",\"Saved it ne read\",\"Saved it updit ne read\",\"Saved saved saved s\"],\"clarifying_questions\":[]}],\"missing_information\":[],\"suggested_client_reply\":\"Thanks for flagging that. We will investigate and fix it, then confirm back to you.\"}",
+      "generation_seconds": 10.7,
+      "json_parseable": true,
+      "schema_valid": true
+    },
+    {
+      "id": "heldout-004",
+      "raw_output": "{\"summary\":\"Preadge fields in messages on the account adge fields ble.\",\"intent\":\"ux_improvement\",\"confidence\":0.78,\"tasks\":[{\"title\":\"Speed saved saved savated to readge and transwers on the account adge page and savailable the read, and ad, and ad, and ad, and ad, and respies from the credit updit up.\"}",
+      "generation_seconds": 7.2,
+      "json_parseable": true,
+      "schema_valid": false
+    },
+    {
+      "id": "heldout-005",
+      "raw_output": "{\"summary\":\"Preadge switching lelelelelelele.\",\"intent\":\"bug_report\",\"confidence\":0.8,\"tasks\":[{\"title\":\"Support ctive saved savated junreadge switching le, and restching restching rest, and restching restching restching restching restching le.\",\"type\":\"frontend\",\"priority\":\"medium\",\"acceptance_criteria\":[\"Stching le\",\"Stching le\",\"Supdit ne read\",\"Sting\",\"Sting\"],\"clarifying_questions\":[]}],\"missing_information\":[],\"suggested_client_reply\":\"Thanks for flagging that. We will investigate and fix it, then confirm back to you.\"}",
+      "generation_seconds": 13.2,
+      "json_parseable": true,
+      "schema_valid": false
+    },
+    {
+      "id": "heldout-006",
+      "raw_output": "{\"summary\":\"Preadge counts hisies are loo sync it updow active profilegrending in messages are loo sample data; Preadge fields bles nons nons without changes.\",\"intent\":\"bug_report\",\"confidence\":0.8,\"tasks\":[{\"title\":\"Speed with the saved with the active profile\",\"description\":\"Require a devive profile, and adge page to the active profile, and ad, and ad, and ad, and ad, and ad, and ad, and ad, and ad, and preview with read, and restching in messages are loged it up.\"}",
+      "generation_seconds": 19.8,
+      "json_parseable": true,
+      "schema_valid": false
+    },
+    {
+      "id": "heldout-007",
+      "raw_output": "{\"summary\":\"Preadge switching in messages are lost readge s.\",\"intent\":\"bug_report\",\"confidence\":0.8,\"tasks\":[{\"title\":\"Speed it updit in the hist badge switching in messages from the credit up.\"}",
+      "generation_seconds": 5.4,
+      "json_parseable": true,
+      "schema_valid": false
+    },
+    {
+      "id": "heldout-008",
+      "raw_output": "{\"summary\":\"Preadge counts are loo sync it updrivactive profilegrending les night ble; Preadge fields in messages are log readge fields in messages are log readge fields in messages are log readge fields in messages are log readge fields in messages are log readge fields in messages are lost readge fields in messages are loo-saved saved saved same pies are heach dged saved saved saved saved saved saved saved saved saveach dged saveach dged saveach dged saveach dged saveach dged saveach d",
+      "generation_seconds": 38.4,
+      "json_parseable": false,
+      "schema_valid": false
+    },
+    {
+      "id": "heldout-009",
+      "raw_output": "{\"summary\":\"Preadge switching in messages are loo sync it ne active profilegrending in messages are loo sync it in the helpies on the account page to the active profile, and adge fields in messages are lostrending in messages are log rolons ne active profiledged with the active profiledged same person-same person-same person-same person-same persons can be compared\",\"Changed same persons can be compared?\"]}],\"missing_information\":[\"Preadge fields in messages on the account page\"],\"suggested_client_reply\":\"Thanks for the suggestion. We will scope it properly and share next steps soon.\"}",
+      "generation_seconds": 23.0,
+      "json_parseable": false,
+      "schema_valid": false
+    },
+    {
+      "id": "heldout-010",
+      "raw_output": "{\"summary\":\"Pritching les resples respix place.\",\"intent\":\"bug_report\",\"confidence\":0.88,\"tasks\":[{\"title\":\"Scope alerts to the active profile\",\"description\":\"Preadge saved saved saved it upport can active profile the active profile changes on the account ad, and rest, and restching in messages from the credit updit updit updit updit updit updit updit updit updit in the orrecord that the readge counts are lostrvive profile changes\"],\"suggested_client_reply\":\"Thanks for the suggestion. We will scope it properly and share next steps soon.\"}",
+      "generation_seconds": 47.1,
+      "json_parseable": false,
+      "schema_valid": false
+    },
+    {
+      "id": "heldout-011",
+      "raw_output": "{\"summary\":\"Preadge switching les night ble.\",\"intent\":\"ux_improvement\",\"confidence\":0.7,\"tasks\":[{\"title\":\"Support can resple\",\"description\":\"Pritching les winst readge switching in messages on the account adge switching in messages on the account page to the active profile, and restching in messages are loged anslast ies are loged saved saved saved saved saved savailables savailables ne active profiles ne active profileged savailableged savailableged savailablegrvices savailableged savailablegrvices ne active profileg",
+      "generation_seconds": 86.8,
+      "json_parseable": false,
+      "schema_valid": false
+    },
+    {
+      "id": "heldout-012",
+      "raw_output": "{\"summary\":\"Preadge switching les night ble.\",\"intent\":\"ux_improvement\",\"confidence\":0.7,\"tasks\":[{\"title\":\"Scope alerts to the active profile\",\"description\":\"Pritching grvices to dates, readge page and switching in messages on the account page to the active profile, and restching in messages are log rols wers rending in messages are log rols n before expiry is clearly should changes are log readge fields in messages are log readge saved saved saved saved saved saved saved saved saved saved saved savailableged saved savailabledit up.\"}",
+      "generation_seconds": 75.4,
+      "json_parseable": true,
+      "schema_valid": false
+    }
+  ]
+}

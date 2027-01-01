@@ -1,0 +1,78 @@
+{
+  "description": "The fixed eval prompt set used by every tranche since tranche 1: the original 12 held-out seed examples (data/seed_sft.jsonl, split=heldout). These rows were never trained on and never seen by any tokenizer. Do not edit the set; scoring comparability across checkpoints depends on it staying fixed.",
+  "count": 12,
+  "prompts": [
+    {
+      "id": "heldout-001",
+      "feedback": "Patients say the reminder text comes after they were supposed to leave home.",
+      "project_context": "Dental clinic reminders sent one hour before appointments.",
+      "source": "email"
+    },
+    {
+      "id": "heldout-002",
+      "feedback": "Saturday bread sells out online by 8am and regulars are annoyed they cannot reserve ahead.",
+      "project_context": "Bakery store with same-day pickup only.",
+      "source": "call notes"
+    },
+    {
+      "id": "heldout-003",
+      "feedback": "Lawyers cannot tell which redlines the client actually accepted.",
+      "project_context": "Legal document review tool with tracked changes.",
+      "source": "email"
+    },
+    {
+      "id": "heldout-004",
+      "feedback": "Parents keep booking music lessons during school holidays when we are closed.",
+      "project_context": "Music school scheduling with weekly teacher availability.",
+      "source": "support ticket"
+    },
+    {
+      "id": "heldout-005",
+      "feedback": "Our biggest customer will not roll out until their IT can use single sign-on.",
+      "project_context": "B2B SaaS with email and password login.",
+      "source": "call notes"
+    },
+    {
+      "id": "heldout-006",
+      "feedback": "Travelers lose their itinerary the second the plane wifi drops.",
+      "project_context": "Travel app fetching itinerary on every open.",
+      "source": "email"
+    },
+    {
+      "id": "heldout-007",
+      "feedback": "Shoppers get random substitutions, like oat milk replaced with regular milk.",
+      "project_context": "Grocery delivery with picker-chosen substitutions.",
+      "source": "support ticket"
+    },
+    {
+      "id": "heldout-008",
+      "feedback": "Punch list photos upload at the office but not from the job site basement.",
+      "project_context": "Construction punch list app used on sites with weak signal.",
+      "source": "call notes"
+    },
+    {
+      "id": "heldout-009",
+      "feedback": "Regulars rebook the same groomer every six weeks but start from scratch each time.",
+      "project_context": "Pet grooming booking site.",
+      "source": "email"
+    },
+    {
+      "id": "heldout-010",
+      "feedback": "Unsubscribing asks people to log in, so they just mark us as spam.",
+      "project_context": "Newsletter platform with account-only preferences.",
+      "source": "support ticket"
+    },
+    {
+      "id": "heldout-011",
+      "feedback": "Freezer sensors alert us at 3am for tiny blips and now staff ignore them.",
+      "project_context": "IoT cold storage alerts on any threshold crossing.",
+      "source": "call notes"
+    },
+    {
+      "id": "heldout-012",
+      "feedback": "Wheelchair users cannot tell which museum entrances are step-free before buying.",
+      "project_context": "Museum ticketing and visit pages.",
+      "source": "accessibility review"
+    }
+  ]
+}
