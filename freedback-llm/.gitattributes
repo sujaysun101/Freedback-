@@ -1,0 +1,4 @@
+data/corpus_v3.jsonl filter=lfs diff=lfs merge=lfs -text
+data/corpus_v31.jsonl filter=lfs diff=lfs merge=lfs -text
+data/synthetic_v2.jsonl filter=lfs diff=lfs merge=lfs -text
+gpu-bundle/data/corpus_v31.jsonl filter=lfs diff=lfs merge=lfs -text
