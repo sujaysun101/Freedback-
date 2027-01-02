@@ -1,10 +1,11 @@
 """
 Feedback translation endpoints - THE CORE FEATURE
 """
+import logging
 from fastapi import APIRouter, Depends, HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlalchemy import select
-from pydantic import BaseModel
+from pydantic import BaseModel, Field
 from typing import List
 from uuid import UUID
 
@@ -15,12 +16,13 @@ from app.models.user import User
 from app.models.project import Project
 from app.models.feedback import FeedbackInput, GeneratedTask
 
+logger = logging.getLogger(__name__)
 router = APIRouter()
 
 
 class FeedbackTranslateRequest(BaseModel):
     project_id: str
-    input_text: str
+    input_text: str = Field(..., min_length=1, max_length=10000)
 
 
 class GeneratedTaskResponse(BaseModel):
@@ -51,10 +53,25 @@ async def translate_feedback(
     THE MAGIC ENDPOINT
     Translate vague client feedback into actionable design tasks
     """
+    cleaned_text = request.input_text.strip()
+    if not cleaned_text:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Feedback text cannot be empty"
+        )
+
+    try:
+        project_uuid = UUID(request.project_id)
+    except ValueError:
+        raise HTTPException(
+            status_code=status.HTTP_400_BAD_REQUEST,
+            detail="Invalid project_id format"
+        )
+
     # Verify project belongs to user
     result = await db.execute(
         select(Project).where(
-            Project.id == UUID(request.project_id),
+            Project.id == project_uuid,
             Project.user_id == current_user.id
         )
     )
@@ -76,7 +93,7 @@ async def translate_feedback(
     # Create feedback input record
     feedback_input = FeedbackInput(
         project_id=project.id,
-        original_text=request.input_text,
+        original_text=cleaned_text,
         source_type="text"
     )
     db.add(feedback_input)
@@ -86,11 +103,12 @@ async def translate_feedback(
     # Call AI translator service
     translator = TranslatorService()
     try:
-        tasks_data = await translator.translate_feedback(request.input_text)
-    except Exception as e:
+        tasks_data = await translator.translate_feedback(cleaned_text)
+    except Exception:
+        logger.exception("Feedback translation failed for project_id=%s", project.id)
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Translation failed: {str(e)}"
+            detail="Translation failed. Please try again later."
         )
     
     # Save generated tasks
